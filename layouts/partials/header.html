@@ -1,0 +1,15 @@
+<header class="nav" id="top">
+  <a class="nav-brand" href="{{ "" | relURL }}" aria-label="{{ site.Params.appName }} home">
+    <img src="{{ "img/icon.webp" | relURL }}" alt="" width="44" height="44">
+    <span>Cute Bears</span>
+  </a>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open menu">
+  <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
+  <nav class="nav-links" aria-label="Main">
+    <a href="{{ "" | relURL }}#how">How to play</a>
+    <a href="{{ "" | relURL }}#machines">Machines</a>
+    <a href="{{ "" | relURL }}#parents">For parents</a>
+    <a href="{{ "support/" | relURL }}">Support</a>
+    {{ partial "play-button.html" (dict "small" true) }}
+  </nav>
+</header>

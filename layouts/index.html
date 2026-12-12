@@ -1,0 +1,199 @@
+{{ define "main" }}
+{{- $img := "img/" | relURL -}}
+
+<!-- ============================================================ HERO -->
+<section class="hero">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="sparkles" aria-hidden="true">
+    {{ range seq 10 }}<i style="--i:{{ . }}"></i>{{ end }}
+  </div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <img class="hero-logo pop-in" src="{{ $img }}logo.webp" alt="{{ site.Params.appName }}" width="900" height="475" fetchpriority="high">
+      <h1 class="hero-title rise-in">Time the swing.<br><span>Catch a cuddly friend!</span></h1>
+      <p class="hero-lead rise-in" style="--d:.15s">{{ site.Params.tagline }}</p>
+      <div class="hero-cta rise-in" style="--d:.3s">
+        {{ partial "play-button.html" (dict) }}
+        <a class="btn btn-ghost" href="#video">Watch the trailer</a>
+      </div>
+      <ul class="hero-badges rise-in" style="--d:.45s">
+        <li>Ages 6+</li><li>No in-app purchases</li><li>Hand-drawn art</li>
+      </ul>
+    </div>
+
+    <!-- the claw machine, drawn with the game's own claw parts and animated in CSS -->
+    <div class="machine" role="img" aria-label="A claw machine picking up a teddy bear">
+      <div class="machine-sign"><span>Catch me!</span></div>
+      <div class="bulbs bulbs-top" aria-hidden="true">{{ range seq 9 }}<i style="--i:{{ . }}"></i>{{ end }}</div>
+      <div class="machine-window">
+        <div class="rail"></div>
+        <div class="trolley">
+          <div class="swing">
+            <div class="cable">
+              <div class="claw">
+                <img class="part rod"   src="{{ $img }}claw/claw_rod.png" alt="">
+                <img class="part prong" src="{{ $img }}claw/claw_prong.png" alt="">
+                <img class="held" src="{{ $img }}plush/bear_brown.webp" alt="">
+                <img class="part arm-l" src="{{ $img }}claw/claw_arm_l.png" alt="">
+                <img class="part arm-r" src="{{ $img }}claw/claw_arm_r.png" alt="">
+                <img class="part hub"   src="{{ $img }}claw/claw_hub.png" alt="">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pile">
+          <img class="p p1" src="{{ $img }}plush/bunny_pink.webp" alt="">
+          <img class="p p2" src="{{ $img }}plush/penguin_blue.webp" alt="">
+          <img class="p p3" src="{{ $img }}plush/reindeer.webp" alt="">
+          <img class="p p4" src="{{ $img }}plush/clownfish.webp" alt="">
+          <img class="p p5 target" src="{{ $img }}plush/bear_brown.webp" alt="">
+          <img class="p p6" src="{{ $img }}plush/space_axolotl.webp" alt="">
+          <img class="p p7" src="{{ $img }}plush/star_cushion.webp" alt="">
+        </div>
+        <div class="chute"></div>
+        <div class="glass" aria-hidden="true"></div>
+      </div>
+      <div class="machine-panel">
+        <div class="stick"><img src="{{ $img }}ui/joystick_base.png" alt=""><img class="knob" src="{{ $img }}ui/joystick_knob.png" alt=""></div>
+        <img class="grab" src="{{ $img }}ui/grab_button_up.png" alt="">
+      </div>
+      <div class="nice-catch" aria-hidden="true">Nice catch!</div>
+    </div>
+  </div>
+  <div class="wave wave-cream" aria-hidden="true"></div>
+</section>
+
+<!-- ============================================================ HOW TO PLAY -->
+<section class="section how" id="how">
+  <h2 class="title reveal">How to play</h2>
+  <p class="subtitle reveal">Three simple steps, one big <em>“Nice catch!”</em></p>
+  <ol class="steps">
+    <li class="step reveal" style="--d:0s">
+      <div class="step-art step-stick"><img src="{{ $img }}ui/joystick_base.png" alt=""><img class="knob" src="{{ $img }}ui/joystick_knob.png" alt=""></div>
+      <h3><span>1</span> Aim</h3>
+      <p>Steer the claw left, right, back and front with the joystick.</p>
+    </li>
+    <li class="step reveal" style="--d:.12s">
+      <div class="step-art step-swing">
+        <div class="mini-claw"><img src="{{ $img }}claw/claw_hub.png" alt=""></div>
+      </div>
+      <h3><span>2</span> Time the swing</h3>
+      <p>The claw keeps swinging after it stops. Watch its shadow and wait for the right moment.</p>
+    </li>
+    <li class="step reveal" style="--d:.24s">
+      <div class="step-art step-grab"><img src="{{ $img }}ui/grab_button_up.png" alt=""></div>
+      <h3><span>3</span> Tap Grab!</h3>
+      <p>Down it goes… and up comes a plushie for your album.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ============================================================ VIDEO -->
+<section class="section video" id="video">
+  <div class="video-inner">
+    <div class="video-copy reveal">
+      <h2 class="title">See it in action</h2>
+      <p class="subtitle">Swing, grab and catch across Jingle Junction, Coral Cove, Cute Bears and more.</p>
+      <ul class="ticks">
+        <li>A claw with real swing, so timing matters</li>
+        <li>Cheerful music and cosy sounds</li>
+        <li>New machines unlock as you collect</li>
+      </ul>
+    </div>
+    <div class="phone reveal" style="--d:.1s">
+      <video src="{{ "video/promo.mp4" | relURL }}" poster="{{ "video/promo-poster.jpg" | relURL }}"
+             muted loop playsinline preload="none" controls aria-label="Gameplay trailer"></video>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ MACHINES -->
+<section class="section machines" id="machines">
+  <div class="rays rays-soft" aria-hidden="true"></div>
+  <h2 class="title reveal">Six machines to unlock</h2>
+  <p class="subtitle reveal">Collect plushies in one machine to open the next.</p>
+  <div class="machine-grid">
+    {{ range $i, $m := hugo.Data.machines }}
+    <article class="mcard reveal" style="--c1:{{ $m.c1 }};--c2:{{ $m.c2 }};--ink:{{ $m.ink }};--d:{{ mul $i 0.08 }}s">
+      <div class="mcard-plush" aria-hidden="true">
+        {{ range $k, $p := $m.plush }}<img src="{{ $img }}plush/{{ $p }}.webp" alt="" style="--k:{{ $k }}" loading="lazy">{{ end }}
+      </div>
+      <div class="mcard-phone"><img src="{{ $img }}machines/{{ $m.img }}.webp" alt="The {{ $m.name }} machine" width="420" height="840" loading="lazy"></div>
+      <h3>{{ $m.name }}</h3>
+      <p>{{ $m.blurb }}</p>
+    </article>
+    {{ end }}
+  </div>
+</section>
+
+<!-- ============================================================ COLLECT -->
+<section class="section collect" id="collect">
+  <div class="collect-inner">
+    <div class="collect-copy reveal">
+      <h2 class="title"><span class="count" data-to="108">108</span> plushies to collect</h2>
+      <p class="subtitle">Every machine hides 18 cuddly friends. Fill your album page by page, then go find the rare ones.</p>
+      <ul class="ticks">
+        <li>A daily streak gift when you check in</li>
+        <li>Fun missions for extra coins</li>
+        <li>Every catch is saved in your album</li>
+      </ul>
+    </div>
+    <div class="plush-wall" aria-hidden="true">
+      {{ $wall := slice "reindeer" "bear_brown" "clownfish" "space_axolotl" "fox" "snowman" "bunny_pink" "sea_turtle" "rocket" "bear_engineer" "gingerbread" "seahorse" "wizard_owl" "penguin_blue" "fawn" "whale" "little_alien" "bear_pink_bow" }}
+      {{ range $k, $p := $wall }}<span class="tile" style="--k:{{ $k }}"><img src="{{ $img }}plush/{{ $p }}.webp" alt="" loading="lazy"></span>{{ end }}
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SCREENSHOTS -->
+<section class="section gallery" aria-label="Screenshots">
+  <h2 class="title reveal">A peek inside</h2>
+  <div class="marquee">
+    <div class="marquee-track">
+      {{ range $pass := seq 2 }}{{ range seq 8 }}
+      <img src="{{ $img }}shots/shot_{{ printf "%02d" . }}.webp" alt="{{ if eq $pass 1 }}Screenshot {{ . }}{{ end }}" width="540" height="960" loading="lazy"{{ if eq $pass 2 }} aria-hidden="true"{{ end }}>
+      {{ end }}{{ end }}
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PARENTS -->
+<section class="section parents" id="parents">
+  <h2 class="title reveal">Made for kids, trusted by parents</h2>
+  <p class="subtitle reveal">A calm game you can hand over with peace of mind.</p>
+  <div class="trust-grid">
+    <div class="trust reveal" style="--d:0s"><b>🛒</b><h3>No in-app purchases</h3><p>Coins are earned by playing. Nothing can be bought with real money.</p></div>
+    <div class="trust reveal" style="--d:.08s"><b>🎬</b><h3>Optional, limited ads</h3><p>A short video plays only when your child taps “Watch Ad”, a few times a day at most.</p></div>
+    <div class="trust reveal" style="--d:.16s"><b>🛡️</b><h3>Child-safe ads</h3><p>Ads are requested as child-directed, rated G and never personalised.</p></div>
+    <div class="trust reveal" style="--d:.24s"><b>🔒</b><h3>No accounts, no chat</h3><p>No sign-up, no messages, no sharing. Progress stays on the device.</p></div>
+    <div class="trust reveal" style="--d:.32s"><b>🧮</b><h3>Grown-up gate</h3><p>Any link out of the game asks a grown-up question first.</p></div>
+    <div class="trust reveal" style="--d:.40s"><b>🎟️</b><h3>No real prizes</h3><p>It's a cosy collecting game. No gambling, no prizes, no money.</p></div>
+  </div>
+  <p class="reveal center"><a class="link" href="{{ "privacy/" | relURL }}">Read our Privacy Policy →</a></p>
+</section>
+
+<!-- ============================================================ FAQ -->
+<section class="section faq" id="faq">
+  <h2 class="title reveal">Questions</h2>
+  <div class="faq-list">
+    <details class="reveal"><summary>Is the game free?</summary><p>Yes. It's free to download and play, and there are no in-app purchases.</p></details>
+    <details class="reveal"><summary>Which devices can play it?</summary><p>Android phones running Android 7.0 or newer with a 64-bit processor. It's designed for phones held upright.</p></details>
+    <details class="reveal"><summary>Does it need the internet?</summary><p>You can catch plushies without a connection. Optional reward videos need the internet.</p></details>
+    <details class="reveal"><summary>Is it a gambling game?</summary><p>No. There's no real money and no real prizes. Coins are only used inside the game to play another round.</p></details>
+    <details class="reveal"><summary>How do I get help?</summary><p>Visit our <a href="{{ "support/" | relURL }}">support page</a> or email <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.</p></details>
+  </div>
+</section>
+
+<!-- ============================================================ CTA -->
+<section class="cta">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="cta-rain" aria-hidden="true">
+    {{ range $k, $p := slice "bear_brown" "reindeer" "clownfish" "bunny_pink" "space_axolotl" "fox" "snowman" "seahorse" }}<img src="{{ $img }}plush/{{ $p }}.webp" alt="" style="--k:{{ $k }}" loading="lazy">{{ end }}
+  </div>
+  <div class="cta-inner reveal">
+    <img src="{{ $img }}icon.webp" alt="" width="128" height="128" class="cta-icon">
+    <h2 class="title">Ready for a nice catch?</h2>
+    {{ partial "play-button.html" (dict) }}
+  </div>
+</section>
+{{ end }}

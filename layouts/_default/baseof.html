@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  <meta name="theme-color" content="#ff8cc6">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" type="image/png" href="{{ "favicon.png" | relURL }}">
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ site.Params.description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ "img/og-image.jpg" | absURL }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="{{ "fonts/Fredoka-Bold.ttf" | relURL }}" as="font" type="font/ttf" crossorigin>
+  {{- $css := resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  <style>
+    @font-face { font-family: Fredoka; font-weight: 700; font-display: swap; src: url({{ "fonts/Fredoka-Bold.ttf" | relURL }}) format("truetype"); }
+    @font-face { font-family: Fredoka; font-weight: 500 600; font-display: swap; src: url({{ "fonts/Fredoka-SemiBold.ttf" | relURL }}) format("truetype"); }
+  </style>
+  {{- if .IsHome }}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MobileApplication","name":"{{ site.Params.appName }}","operatingSystem":"Android","applicationCategory":"GameApplication","description":"{{ site.Params.description }}","author":{"@type":"Organization","name":"{{ site.Params.developer }}","email":"{{ site.Params.email }}"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"contentRating":"Everyone"}
+  </script>
+  {{- end }}
+</head>
+<body class="{{ if .IsHome }}home{{ else }}page{{ end }}">
+  <a class="skip" href="#main">Skip to content</a>
+  {{ partial "header.html" . }}
+  <main id="main">{{ block "main" . }}{{ end }}</main>
+  {{ partial "footer.html" . }}
+  {{- $js := resources.Get "js/main.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>

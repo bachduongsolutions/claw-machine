@@ -1,0 +1,42 @@
+- name: Jingle Junction
+  img: machine_0
+  blurb: "A snowy toy workshop full of reindeer, snowmen and gingerbread friends."
+  c1: "#ff7b8a"
+  c2: "#ffd2a8"
+  ink: "#b3203a"
+  plush: [reindeer, snowman, gingerbread]
+- name: Cute Bears
+  img: machine_1
+  blurb: "The pink bear arcade where it all began, with bows, ribbons and bunnies."
+  c1: "#ff8cc6"
+  c2: "#ffe0f0"
+  ink: "#c2357e"
+  plush: [bear_brown, bunny_pink, bear_pink_bow]
+- name: Acorn Hollow
+  img: machine_2
+  blurb: "A sunny forest clearing with foxes, fawns and a sleepy dormouse."
+  c1: "#ffb43c"
+  c2: "#ffe9a6"
+  ink: "#b05a00"
+  plush: [fox, fawn, dormouse]
+- name: Coral Cove
+  img: machine_3
+  blurb: "An underwater arcade of clownfish, sea turtles and seahorses."
+  c1: "#21b8d0"
+  c2: "#a8f0dc"
+  ink: "#0d7590"
+  plush: [clownfish, sea_turtle, seahorse]
+- name: Cloud Express
+  img: machine_4
+  blurb: "A mountain railway at dawn, with a bear engineer and his crew."
+  c1: "#6ec6ff"
+  c2: "#fff1c9"
+  ink: "#1f6fb2"
+  plush: [bear_engineer, calico_conductor, cable_car]
+- name: Moon Pocket
+  img: machine_5
+  blurb: "A lunar terrace under the stars: axolotls, rockets and a wizard owl."
+  c1: "#5a3fa6"
+  c2: "#c2a8ee"
+  ink: "#40287f"
+  plush: [space_axolotl, rocket, wizard_owl]

@@ -1,0 +1,22 @@
+baseURL = "https://bachduongsolutions.github.io/claw-machine/"
+locale = "en-US"
+title = "Cute Bears – Claw Machine"
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
+
+[params]
+  appName = "Cute Bears – Claw Machine"
+  tagline = "Time the swinging claw and collect 108 cuddly plushies across six hand-drawn machines."
+  description = "A cosy, hand-drawn claw machine game for children 6+. Six machines, 108 plushies, no in-app purchases."
+  developer = "Bachduong Solutions"
+  email = "bachduongsolutions+cutebears@gmail.com"
+  packageId = "com.pinetreestudio.cutebears"
+  # Leave empty until the game is live on Google Play: the buttons then say "Coming soon".
+  playUrl = ""
+  effectiveDate = "12 December 2026"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[sitemap]
+  changeFreq = "monthly"

@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="rays rays-soft" aria-hidden="true"></div>
+  <div class="page-hero-inner">
+    <img class="page-plush" src="{{ "img/plush/" | relURL }}{{ .Params.plush | default "bear_brown" }}.webp" alt="" width="120" height="120">
+    <h1 class="pop-in">{{ .Title }}</h1>
+    {{ with .Params.updated }}<p class="page-date rise-in">Last updated: {{ . }}</p>{{ end }}
+  </div>
+  <div class="wave wave-cream" aria-hidden="true"></div>
+</section>
+<article class="prose">
+  {{ .Content }}
+</article>
+{{ end }}
