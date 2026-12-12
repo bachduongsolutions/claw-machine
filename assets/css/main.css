@@ -29,7 +29,7 @@ body {
   color: var(--ink); background: var(--cream); line-height: 1.55; -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
 a { color: var(--pink-d); }
 h1, h2, h3 { font-weight: 700; line-height: 1.1; margin: 0 0 .4em; }
 .skip { position: absolute; left: -999px; top: 8px; background: #fff; padding: 8px 14px; border-radius: 10px; z-index: 100; }
