@@ -1,0 +1,11 @@
+{{- /* The game's claw, assembled like ClawMachine ▸ Claw (rod, prong, held plush, arms, hub; Unity units).
+       .held: plush shown in the claw (optional). */ -}}
+{{- $img := "img/" | relURL -}}
+<div class="claw">
+  <img class="part rod"   src="{{ $img }}claw/claw_rod.png" alt="">
+  <img class="part prong" src="{{ $img }}claw/claw_prong.png" alt="">
+  {{ with .held }}<img class="held" src="{{ $img }}plush/{{ . }}.webp" alt="">{{ end }}
+  <img class="part arm-l" src="{{ $img }}claw/claw_arm_l.png" alt="">
+  <img class="part arm-r" src="{{ $img }}claw/claw_arm_r.png" alt="">
+  <img class="part hub"   src="{{ $img }}claw/claw_hub.png" alt="">
+</div>

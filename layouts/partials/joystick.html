@@ -1,0 +1,9 @@
+{{- /* The game's joystick, assembled like Resources/Machines/*.prefab ▸ Joystick (360 × 320 box, Unity units).
+       .anim picks the animation: joy-hero (synced with the hero claw) or joy-demo (left, right, away, toward). */ -}}
+{{- $ui := "img/ui/" | relURL -}}
+<div class="joy {{ .anim }}" aria-hidden="true">
+  <img class="joy-base"  src="{{ $ui }}joystick_base.png" alt="">
+  <img class="joy-ring"  src="{{ $ui }}joystick_ring.png" alt="">
+  <img class="joy-shaft" src="{{ $ui }}joystick_shaft.png" alt="">
+  <img class="joy-knob"  src="{{ $ui }}joystick_knob.png" alt="">
+</div>

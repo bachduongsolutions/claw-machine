@@ -30,14 +30,7 @@
         <div class="trolley">
           <div class="swing">
             <div class="cable">
-              <div class="claw">
-                <img class="part rod"   src="{{ $img }}claw/claw_rod.png" alt="">
-                <img class="part prong" src="{{ $img }}claw/claw_prong.png" alt="">
-                <img class="held" src="{{ $img }}plush/bear_brown.webp" alt="">
-                <img class="part arm-l" src="{{ $img }}claw/claw_arm_l.png" alt="">
-                <img class="part arm-r" src="{{ $img }}claw/claw_arm_r.png" alt="">
-                <img class="part hub"   src="{{ $img }}claw/claw_hub.png" alt="">
-              </div>
+              {{ partial "claw.html" (dict "held" "bear_brown") }}
             </div>
           </div>
         </div>
@@ -54,7 +47,7 @@
         <div class="glass" aria-hidden="true"></div>
       </div>
       <div class="machine-panel">
-        <div class="stick"><img src="{{ $img }}ui/joystick_base.png" alt=""><img class="knob" src="{{ $img }}ui/joystick_knob.png" alt=""></div>
+        <div class="stick">{{ partial "joystick.html" (dict "anim" "joy-hero") }}</div>
         <img class="grab" src="{{ $img }}ui/grab_button_up.png" alt="">
       </div>
       <div class="nice-catch" aria-hidden="true">Nice catch!</div>
@@ -69,13 +62,15 @@
   <p class="subtitle reveal">Three simple steps, one big <em>“Nice catch!”</em></p>
   <ol class="steps">
     <li class="step reveal" style="--d:0s">
-      <div class="step-art step-stick"><img src="{{ $img }}ui/joystick_base.png" alt=""><img class="knob" src="{{ $img }}ui/joystick_knob.png" alt=""></div>
+      <div class="step-art step-stick">{{ partial "joystick.html" (dict "anim" "joy-demo") }}</div>
       <h3><span>1</span> Aim</h3>
       <p>Steer the claw left, right, back and front with the joystick.</p>
     </li>
     <li class="step reveal" style="--d:.12s">
-      <div class="step-art step-swing">
-        <div class="mini-claw"><img src="{{ $img }}claw/claw_hub.png" alt=""></div>
+      <div class="step-art step-swing" aria-hidden="true">
+        <div class="mini-rail"></div>
+        <div class="mini-swing"><div class="mini-cable">{{ partial "claw.html" (dict) }}</div></div>
+        <div class="mini-shadow"></div>
       </div>
       <h3><span>2</span> Time the swing</h3>
       <p>The claw keeps swinging after it stops. Watch its shadow and wait for the right moment.</p>

@@ -153,14 +153,16 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; margin: 0 0 .4em; }
 .trolley::before { content: ""; position: absolute; left: -26px; top: -2px; width: 52px; height: 24px; border-radius: 10px;
   background: linear-gradient(#f3f6fb, #c3cddb); box-shadow: 0 3px 0 #8e9aad; }
 .swing { position: absolute; left: 0; top: 18px; transform-origin: 0 0; animation: swing var(--t) infinite; }
-.cable { position: absolute; left: -3px; top: 0; width: 6px; height: 40px; border-radius: 3px;
-  background: repeating-linear-gradient(180deg, #c8d1de 0 6px, #9aa6b8 6px 9px); animation: cable var(--t) infinite; }
-.claw { position: absolute; left: 3px; top: 100%; width: 0; height: 0; transform: scale(.8); transform-origin: 0 0; }
+.cable { position: absolute; left: -5.6px; top: 0; width: 11.2px; height: 40px;
+  background: url(../img/claw/claw_rod.png) center / 100% 100% no-repeat; animation: cable var(--t) infinite; }
+.claw { position: absolute; left: 50%; top: 100%; width: 0; height: 0; transform: scale(.8); transform-origin: 0 0; }
 .claw .part, .claw .held { position: absolute; max-width: none; }
 .claw .rod   { left: -17.4px;  top: -1.7px;  width: 34.8px;  height: 91.06px; }
 .claw .prong { left: -17.11px; top: 138.6px; width: 33.64px; height: 92.8px; }
-.claw .arm-l { left: -108.6px; top: 113.68px; width: 80.91px; height: 112.23px; transform-origin: 80.65% 16.02%; animation: arm-l var(--t) infinite; }
-.claw .arm-r { left: 25.67px;  top: 113.97px; width: 80.62px; height: 112.52px; transform-origin: 21.94% 15.72%; animation: arm-r var(--t) infinite; }
+.claw .arm-l { left: -108.6px; top: 113.68px; width: 80.91px; height: 112.23px; transform-origin: 80.65% 16.02%; transform: rotate(12deg); }
+.claw .arm-r { left: 25.67px;  top: 113.97px; width: 80.62px; height: 112.52px; transform-origin: 21.94% 15.72%; transform: rotate(-12deg); }
+.machine .claw .arm-l { animation: arm-l var(--t) infinite; }
+.machine .claw .arm-r { animation: arm-r var(--t) infinite; }
 .claw .hub   { left: -58.44px; top: 70.76px; width: 116.29px; height: 94.83px; }
 .claw .held  { left: -66px; top: 118px; width: 132px; opacity: 0; animation: held var(--t) infinite; }
 
@@ -178,8 +180,8 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; margin: 0 0 .4em; }
 
 .machine-panel { position: relative; display: flex; align-items: center; justify-content: space-around; height: 110px; margin-top: -6px;
   border-radius: 0 0 30px 30px; background: linear-gradient(#fff3e6, #ffd9b5); border: 6px solid #fff; box-shadow: var(--shadow); }
-.stick { position: relative; width: 110px; }
-.stick .knob { position: absolute; width: 46px; left: 32px; top: -30px; transform-origin: 50% 100%; animation: knob var(--t) infinite; }
+.stick { position: relative; width: 137px; height: 122px; margin-top: 14px; }
+.stick .joy { zoom: .38; }
 .machine-panel .grab { width: 120px; animation: grab var(--t) infinite; }
 .nice-catch { position: absolute; z-index: 6; left: 50%; top: 42%; padding: 12px 26px; border-radius: 999px; white-space: nowrap;
   font-size: 2rem; font-weight: 700; color: #fff; background: linear-gradient(#ffd45c, #ffab2e);
@@ -209,8 +211,8 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; margin: 0 0 .4em; }
   55%, 61% { height: 182px; }
   73%, 100% { height: 40px; }
 }
-@keyframes arm-l { 0%, 56% { transform: rotate(12deg); } 60%, 84% { transform: rotate(-4deg); } 87%, 100% { transform: rotate(12deg); } }
-@keyframes arm-r { 0%, 56% { transform: rotate(-12deg); } 60%, 84% { transform: rotate(4deg); } 87%, 100% { transform: rotate(-12deg); } }
+@keyframes arm-l { 0%, 56% { transform: rotate(12deg); } 60%, 84% { transform: rotate(-16deg); } 87%, 100% { transform: rotate(12deg); } }
+@keyframes arm-r { 0%, 56% { transform: rotate(-12deg); } 60%, 84% { transform: rotate(16deg); } 87%, 100% { transform: rotate(-12deg); } }
 @keyframes held {
   0%, 59.9% { opacity: 0; transform: none; }
   60%, 85% { opacity: 1; transform: none; }
@@ -222,13 +224,6 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; margin: 0 0 .4em; }
   60%, 93% { opacity: 0; transform: scale(.4); }
   98% { opacity: 1; transform: scale(1.12); }
   100% { opacity: 1; transform: none; }
-}
-@keyframes knob {
-  0%, 8% { transform: rotate(0); }
-  10%, 26% { transform: rotate(18deg); }
-  30%, 70% { transform: rotate(0); }
-  72%, 80% { transform: rotate(-18deg); }
-  83%, 100% { transform: rotate(0); }
 }
 @keyframes grab { 0%, 43% { transform: none; } 45% { transform: translateY(6px) scale(.94); } 49%, 100% { transform: none; } }
 @keyframes nice {
@@ -248,12 +243,57 @@ h1, h2, h3 { font-weight: 700; line-height: 1.1; margin: 0 0 .4em; }
 .step h3 span { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; margin-right: 6px;
   background: var(--pink); color: #fff; box-shadow: 0 4px 0 var(--pink-d); }
 .step-art { position: relative; height: 150px; display: grid; place-items: center; margin-bottom: 14px; }
-.step-stick img:first-child { width: 120px; }
-.step-stick .knob { position: absolute; width: 52px; top: 8px; left: calc(50% - 26px); transform-origin: 50% 110%; animation: stick-demo 2.6s ease-in-out infinite; }
-@keyframes stick-demo { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-22deg); } 45% { transform: rotate(22deg); } 70% { transform: rotate(0) translateY(-6px); } }
-.step-swing .mini-claw { width: 110px; transform-origin: 50% -60px; animation: pendulum 2.2s ease-in-out infinite; }
-.step-swing .mini-claw::before { content: ""; position: absolute; left: calc(50% - 3px); top: -60px; width: 6px; height: 64px; background: #a9b4c4; border-radius: 3px; }
+.step-stick .joy { zoom: .44; margin-top: 30px; }
+
+/* Time the swing: the full claw hanging from its cable, swinging, with its shadow on the floor */
+.step-swing { overflow: visible; }
+.mini-rail { position: absolute; top: -4px; left: 18%; right: 18%; height: 8px; border-radius: 4px; background: linear-gradient(#e7edf5, #b9c4d3); box-shadow: 0 2px 0 #95a1b3; }
+.mini-swing { position: absolute; left: 50%; top: 0; width: 0; transform-origin: 0 0; animation: pendulum 2.2s ease-in-out infinite; }
+.mini-cable { position: absolute; left: -3.5px; top: 0; width: 7px; height: 26px; background: url(../img/claw/claw_rod.png) center / 100% 100% no-repeat; }
+.mini-cable .claw { transform: scale(.5); }
+.mini-shadow { position: absolute; left: calc(50% - 34px); bottom: -10px; width: 68px; height: 14px; border-radius: 50%;
+  background: rgba(90, 58, 82, .18); animation: shadow 2.2s ease-in-out infinite; }
 @keyframes pendulum { 0%, 100% { transform: rotate(16deg); } 50% { transform: rotate(-16deg); } }
+@keyframes shadow { 0%, 100% { transform: translateX(-38px); } 50% { transform: translateX(38px); } }
+
+/* ------------------------------------------------------------ the game's joystick (ClawJoystick)
+   Box 360 × 320 like the prefab; parts placed from their anchored positions, sizes and pivots.
+   Tilt: the shaft turns 22° left/right; pushed away it shortens to 92% and the knob shrinks to 88%;
+   pulled toward it shortens to 60%, the knob grows to 112% and drops. The knob rides the shaft tip. */
+.joy { position: relative; width: 360px; height: 320px; }
+.joy img { position: absolute; max-width: none; }
+.joy-base  { left: 35px; top: 49px; width: 290px; height: 222.03px; }
+.joy-ring  { left: 146.2px; top: 109.53px; width: 74px; height: 55.14px; }
+.joy-shaft { left: 160px; top: 29.4px; width: 46px; height: 120px; transform-origin: 50% 100%; }
+.joy-knob  { left: 125px; top: -41.44px; width: 118px; height: 119.87px; }
+.joy-demo .joy-shaft { animation: shaft-demo 4.8s infinite; }
+.joy-demo .joy-knob  { animation: knob-demo 4.8s infinite; }
+.joy-hero .joy-shaft { animation: shaft-hero var(--t, 8s) infinite; }
+.joy-hero .joy-knob  { animation: knob-hero var(--t, 8s) infinite; }
+@keyframes shaft-demo {
+  0%, 8%, 30%, 40%, 60%, 68%, 80%, 88%, 100% { transform: none; }
+  10%, 28% { transform: rotate(22deg); }
+  42%, 58% { transform: rotate(-22deg); }
+  70%, 78% { transform: scaleY(.92); }
+  90%, 98% { transform: scaleY(.6); }
+}
+@keyframes knob-demo {
+  0%, 8%, 30%, 40%, 60%, 68%, 80%, 88%, 100% { transform: none; }
+  10%, 28% { transform: translate(45px, 8.7px); }
+  42%, 58% { transform: translate(-45px, 8.7px); }
+  70%, 78% { transform: translate(0, 10.9px) scale(.88); }
+  90%, 98% { transform: translate(0, 58.7px) scale(1.12); }
+}
+@keyframes shaft-hero {
+  0%, 8%, 23%, 68%, 79%, 100% { transform: none; }
+  9%, 22% { transform: rotate(22deg); }
+  69%, 78% { transform: rotate(-22deg); }
+}
+@keyframes knob-hero {
+  0%, 8%, 23%, 68%, 79%, 100% { transform: none; }
+  9%, 22% { transform: translate(45px, 8.7px); }
+  69%, 78% { transform: translate(-45px, 8.7px); }
+}
 .step-grab img { width: 150px; animation: press 1.6s ease-in-out infinite; }
 @keyframes press { 0%, 60%, 100% { transform: none; } 70% { transform: translateY(8px) scale(.92); } 80% { transform: translateY(-4px) scale(1.04); } }
 
